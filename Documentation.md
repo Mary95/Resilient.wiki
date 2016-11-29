@@ -14,7 +14,7 @@ Le but de notre projet est d'implémenter le service resilient sxp, service qui 
 
 ## Manuel d’installation
 
-/*TO DO*/
+L'installation de tous ce qui est nécessaire à la bonne marche de l'application est décrite via le wiki de SXP (https://github.com/pja35/SXP/wiki/Installation). Comme mon projet consiste en un service de SXP, il ne nécessite pas d'installations supplémentaires, celles décrites dans le lien ci-dessus sont suffisantes. 
 
 ## Manuel d'utilisation
 
