@@ -1,5 +1,5 @@
 # Install for Ubuntu 16.04 LTS
-### Install git
+## Install git
      sudo apt-get install git      
      mkdir git     
      git config --global user.name “alice”     
@@ -8,4 +8,23 @@
      git config --global merge.tool kdiff3     
      git config --global credential.helper cache     
      git config --global push.default simple    
-     git config --list    
+     git config --list   
+ 
+## Clone SXP
+    git clone https://github.com/pja35/SXP.git  
+
+## Install compiler tools
+    sudo apt-get install default-jdk  
+    sudo apt-get install nodejs-legacy  
+    sudo apt-get install nodejs-npm  
+    sudo apt-get install gradle  
+    sudo npm install electron-packager -g
+
+# Install GUI
+    cd src/main/js/
+    electron-packager . SXP --platform=linux --arch=x64 --version=1.2.3
+(if electron-packager is not available see alternative way of running the GUI below)
+
+# Install Backend
+    cd ~/git/SXP  
+    gradle build
