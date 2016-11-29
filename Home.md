@@ -4,7 +4,7 @@ This wiki will be a step for the programmation of the Resilent Module for projec
 
 # Goal
 
-Le but de notre projet est d'implémenter le service resilient sxp, service qui permet à un utilisateur qui a perdu son ordinateur de pouvoir récupérer ses données.
+This project's aim is to implement a Resilient Service, which can create a backup of the peer's file on other peer and to upload them.
 
 
 
