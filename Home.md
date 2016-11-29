@@ -2,8 +2,14 @@
 
 This wiki will be a step for the programmation of the Resilent Module for project SXP of pja35.
 
-# Authors :
+# Goal
 
+Le but de notre projet est d'implémenter le service resilient sxp, service qui permet à un utilisateur qui a perdu son ordinateur de pouvoir récupérer ses données.
+
+
+
+
+# Authors :
 
 Berino Nicolas (nicolas.berino@etu.univ-amu.fr)
 
