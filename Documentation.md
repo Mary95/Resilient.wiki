@@ -1,10 +1,13 @@
 # Resilient SXP
 
-## auteurs : 
+## Auteurs : 
 Berino Nicolas (nicolas.berino@etu.univ-amu.fr)
+
 Boutron Anthony (anthony.boutron@etu.univ-amu.fr)
+
 Cau Alexis (alexis.cau@etu.univ-amu.fr)
+
 Mouret Marie (marie.mouret@etu.univ-amu.fr)
 
-## but du projet :
+## But du projet :
 Le but de notre projet est d'implémenter le service resilient sxp, service qui permet à un utilisateur qui a perdu son ordinateur de pouvoir récupérer ses données.
