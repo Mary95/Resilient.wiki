@@ -8,3 +8,4 @@ This Id will be send to the network thanks an advertisement which will be call o
 
 
 ## Other Peer reaction
+At the reception of the advertisement, the others peer will send un message to our peer thanks RequestResilientMessage.java. The title of this message will be the unique id of the peer sender. Each unique id which will be collected thanks this way, will be store in a table. And we will take radomly five unique id in this table and connect our peer with the corresponding peers 
