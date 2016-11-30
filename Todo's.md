@@ -35,18 +35,49 @@ We could change the peer's id in uid but when we do this, we don't use any parti
 		return node.getPeerId();
 	}
 
+###In jxtaResilientService.java
+
+    public void initAndStart(Peer peer){
+        super.initAndStart(Peer);
+        peer.setUri(short_id(Peer.getUri());
+    }
 
 
 ## 2. Send of the peer's unique ID
 Create a ResilientAdvertisement with a string for the uid. This advertisement can be send at the init and start after the programmation of the uid.
-public void initAndStart(Peer peer) {
 
-    public void publishAdvertisement(Advertisement adv) {
-		JxtaAdvertisement jxtaAdv = new JxtaAdvertisement((Advertisement) adv);
-		try {
-			pg.getDiscoveryService().publish(jxtaAdv.getJxtaAdvertisementBridge());
-			pg.getDiscoveryService().remotePublish(jxtaAdv.getJxtaAdvertisementBridge());
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
+###In ResilientAdvertisement.java
+@ServiceName(name = "Resilient")
+public class ResilientAdvertisement extends AbstractAdvertisement implements ResilientAdvertisementInterface{
+
+	@AdvertisementAttribute(indexed = true)
+	private String uri;
+	
+	@Override
+	public String getName() {
+		return "Resilient";
 	}
+
+	@Override
+	public String getAdvertisementType() {
+		return null;
+	}
+	
+	public String getUri() {
+		return uri;
+	}
+	
+	public void setUri(String uri) {
+		this.uri= uri;
+	}
+}
+
+###In jxtaResilientService.java
+    public void initAndStart(Peer peer){
+        super.initAndStart(Peer);
+        peer.setUri(short_id(peer.getUri());
+        ResilientAdvertisement Resilient_id= new ResilientAdvertisement;
+        Resilient_id.setUri(peer.getUri());
+        this.publishAdvertisement(Resilient_id);
+    }
+ 
