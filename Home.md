@@ -8,10 +8,10 @@ Say I am a regular user of SXP and I publish several offers and demands. But the
 This project's aim is to implement a Resilient Service, which can create a backup of the user's files on other peers of SXP network.  
   
 
-## Architecture du projet
+# Project architecture
 
-Tous les fichiers liées au projet sont situées dans l'arborescence suivante : src/main/java/network/impl/resilient 
-Tous les autres fichiers contenu dans le projet servent pour les autres fonctionnalités de l'application.
+All files that we created linked to resilient module at the moment are in network module :   src/main/java/network/impl  
+However, it doesn't mean that a seperated resilient module can't be created if needed.  
 
 
 # Authors :
