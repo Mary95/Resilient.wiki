@@ -1,8 +1,6 @@
-Our project is still on the theorical step and block at the start of the program. But we could project a vision on what we should have do, if we have succes the firsts step of programming.
-
-Each section will describe what we could use, and we will try to explain it here.
+As we encountered several difficulties during development, our work remain mostly theoretical.
   
-All program below are only   
+Note = All code snippets below is only EXAMPLES to indicate where we believe you should focus your efforts. 
  
 ## 1. Creation of the unique ID
 We could change the peer's id in uid but when we do this, we don't use any particular information of the peer for this uid. However, the only ones modification of this uid can't be save on the peer, so the base needs to be changed in order to create a variable which can be modified since jxtaNode.java instead of only recover his id.
