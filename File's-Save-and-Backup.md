@@ -9,4 +9,8 @@ when I create a new item, we have to do the same work.
 If I lost my datas, when I connect to the network, we have two solutions :  
   
 - I can hit a 'BackUp' button, and Resilient Service would scan network et retrieve all files marked with our user unique ID. But we need to modify the GUI to adapt this system.
-- Each time I connect, Resilient Service would be activated automatically. It would scan the network all the time to retrieve files which are not present locally. But it's ressources-consuming and requires particular listeners to do so.
+- Each time I connect, Resilient Service would be activated automatically. It would scan the network all the time to retrieve files which are not present locally. But it's ressources-consuming and requires particular listeners to do so.  
+  
+## Strategy Weaknesses  
+With this strategy, if peers are not connected to back up files, they're lost for an unknown amount of time.  
+That's why we chose to replicate each file on different peers, to reduce the weaknesses of this technique.
