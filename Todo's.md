@@ -3,9 +3,9 @@ Our project is still on the theorical step and block at the start of the program
 Each section will describe what we could use, and we will try to explain it here.
 
 ## 1. Creation of the unique ID
-We could change the peer's id in uid but when we do this, we don't use any particular information of the peer for this uid. An evolution should be to transform this function for using an infomation which is unique at the peer for create an uid corresponding with the peer. However, we don't have access to this variable for create a modification on it. The base need to be changed in order to create a variable which can be modified since jxtaNode.java instead of only recover his id.
+We could change the peer's id in uid but when we do this, we don't use any particular information of the peer for this uid. However, the only ones modification of this uid can't be save on the peer, so the base needs to be changed in order to create a variable which can be modified since jxtaNode.java instead of only recover his id.
 
-### In jxtaNode.java
+### In jxtaNode.java (Recommended modifications)
     private String PeerId;
    
     public void setPeerId()
@@ -21,8 +21,7 @@ We could change the peer's id in uid but when we do this, we don't use any parti
 	}
 
 
-### In jxtaPeer.java
-
+### In jxtaPeer.java (Recommended modifications)
     public void setUri(String newId) {
 		node.setPeerId(String newId);
 	}
@@ -35,13 +34,14 @@ We could change the peer's id in uid but when we do this, we don't use any parti
 		return node.getPeerId();
 	}
 
-###In jxtaResilientService.java
-
-    public void initAndStart(Peer peer){
-        super.initAndStart(Peer);
-        peer.setUri(short_id(Peer.getUri());
+###In jxtaResilientService.java 
+    public classe jxtaResilientService extenteds jxtaService
+    {
+        public void initAndStart(Peer peer){
+            super.initAndStart(Peer);
+            peer.setUri(short_id(Peer.getUri());
+        }
     }
-
 
 ## 2. Send of the peer's unique ID
 Create a ResilientAdvertisement with a string for the uid. This advertisement can be send at the init and start after the programmation of the uid.
@@ -72,12 +72,15 @@ Create a ResilientAdvertisement with a string for the uid. This advertisement ca
         }
     }
 
-###In jxtaResilientService.java
-    public void initAndStart(Peer peer){
-        super.initAndStart(Peer);
-        peer.setUri(short_id(peer.getUri());
-        ResilientAdvertisement Resilient_id= new ResilientAdvertisement;
-        Resilient_id.setUri(peer.getUri());
-        this.publishAdvertisement(Resilient_id);
+###In jxtaResilientService.java 
+    public classe jxtaResilientService extenteds jxtaService
+    {
+        public void initAndStart(Peer peer){
+            super.initAndStart(Peer);
+            peer.setUri(short_id(Peer.getUri());
+            ResilientAdvertisement Resilient_id= new ResilientAdvertisement;
+            Resilient_id.setUri(peer.getUri());
+            this.publishAdvertisement(Resilient_id);
+        }
     }
  
