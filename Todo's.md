@@ -158,5 +158,5 @@ For get back the items of the peer used from other peers :
             m.setWho(who);
             m.setSource(this.peerUri);
             this.sendMessages(m, peerURIs);
-	 }  
+        }  
     }  
