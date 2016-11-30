@@ -1,3 +1,3 @@
-In the order to protect the Peer's file, we have thougth that using  "...." method for the transfert of peer's file to the peer with which he is connected and decrypt them when the other peers send us our files.
-
-## "..." Method
+In the order to protect the Peer's file, we need to encrypt them.  
+To do so, we need a set of method which can crypt files when we want to send them on another peers and decrypt them when we want to retrieve a backup.  
+We suppose that Crypt Module would supply those methods.
