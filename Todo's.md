@@ -1,9 +1,9 @@
 As we encountered several difficulties during development, our work remain mostly theoretical.
   
-Note = All code snippets below is only EXAMPLES to indicate where we believe you should focus your efforts. 
+Note = All code snippets below is only EXAMPLES to indicate project's places where we believe you should focus your efforts : methods to overload/implement...
  
 ## 1. Creation of the unique ID
-We could change the peer's id in uid but when we do this, we don't use any particular information of the peer for this uid. However, the only ones modification of this uid can't be save on the peer, so the base needs to be changed in order to create a variable which can be modified since jxtaNode.java instead of only recover his id.
+When a user is created, we associate with it an user ID in User.java. This ID is passed to PeerFactory as the peer ID. Since we can't modify the ID of the user in database, we can only modify the peer's ID. As the peer ID is linked with the user's ID and therefore the one in database, we think that we must encode the peer ID into a shortened one that we can decode after.
 
 ### In jxtaNode.java (Recommended modifications)
     private String PeerId;
