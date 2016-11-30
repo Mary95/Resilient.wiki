@@ -47,8 +47,8 @@ We could change the peer's id in uid but when we do this, we don't use any parti
 Create a ResilientAdvertisement with a string for the uid. This advertisement can be send at the init and start after the programmation of the uid.
 
 ###In ResilientAdvertisement.java
-@ServiceName(name = "Resilient")
-public class ResilientAdvertisement extends AbstractAdvertisement implements ResilientAdvertisementInterface{
+    @ServiceName(name = "Resilient")
+    public class ResilientAdvertisement extends AbstractAdvertisement implements ResilientAdvertisementInterface{
 
 	@AdvertisementAttribute(indexed = true)
 	private String uri;
@@ -70,7 +70,7 @@ public class ResilientAdvertisement extends AbstractAdvertisement implements Res
 	public void setUri(String uri) {
 		this.uri= uri;
 	}
-}
+    }
 
 ###In jxtaResilientService.java
     public void initAndStart(Peer peer){
