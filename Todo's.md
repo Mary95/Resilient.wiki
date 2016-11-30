@@ -1,7 +1,9 @@
 Our project is still on the theorical step and block at the start of the program. But we could project a vision on what we should have do, if we have succes the firsts step of programming.
 
 Each section will describe what we could use, and we will try to explain it here.
-
+  
+All program below are only   
+ 
 ## 1. Creation of the unique ID
 We could change the peer's id in uid but when we do this, we don't use any particular information of the peer for this uid. However, the only ones modification of this uid can't be save on the peer, so the base needs to be changed in order to create a variable which can be modified since jxtaNode.java instead of only recover his id.
 
@@ -134,44 +136,29 @@ For get back the items of the peer used from other peers :
     }
 
 ###In jxtaResilientSenderService.java
-    public class JxtaItemsSenderService extends JxtaService implements ItemRequestService{
-	public static final String NAME = "itemsSender";
+    public class JxtaItemsResilientSenderService extends JxtaService implements ItemRequestService{
+        public static final String NAME = "itemsResilientSender";
 	
-	public JxtaItemsSenderService() {
-		this.name = NAME;
-	}
-	
-	private Messages getResponseMessage(Messages msg) {
-		MessagesGeneric m = new MessagesGeneric();
-		
-		m.addField("type", "response");
-		m.setWho(msg.getWho());
-		ItemSyncManagerImpl im = new ItemSyncManagerImpl();
-		Collection<Item> items = im.findAllByAttribute("title", msg.getMessage("title"));
-		JsonTools<Collection<Item>> json = new JsonTools<>(new TypeReference<Collection<Item>>(){});
-		m.addField("items", json.toJson(items));
-		
-		return m;
-	}
-	
-	@Override
-	public void sendRequest(String title, String who, String ...peerURIs) {
-		RequestItemMessage m = new RequestItemMessage();
-		m.setTitle(title);
-		m.setWho(who);
-		m.setSource(this.peerUri);
-		this.sendMessages(m, peerURIs);
-	}
-	
-	@Override
-	public void pipeMsgEvent(PipeMsgEvent event) {
-		Messages message = toMessages(event.getMessage());
-		if(message.getMessage("type").equals("response")) {
-			super.pipeMsgEvent(event);
-			return;
-		}
-		
-		this.sendMessages(getResponseMessage(message), message.getMessage("source"));
-		
+        public JxtaItemsResilientSenderService() {
+            this.name = NAME;
+        }
+
+        @Override
+        public void sendRequest(String title, String who, String ...peerURIs) {
+           MessagesGeneric m = new MessagesGeneric();	
+            m.addField("type", "response");
+            m.setWho(msg.getWho());
+            ItemSyncManagerImpl im = new ItemSyncManagerImpl();
+            Collection<Item> items = im.findAllByAttribute("id", msg.getMessage("id"));
+            JsonTools<Collection<Item>> json = new JsonTools<>(new TypeReference<Collection<Item>>(){});
+            m.addField("itemsResilient", json.toJson(items));	
+        }
+        @Override
+        public void sendRequest(String title, String who, String ...peerURIs) {
+            RequestItemMessage m = new RequestItemMessage();
+            m.setTitle(title);
+            m.setWho(who);
+            m.setSource(this.peerUri);
+            this.sendMessages(m, peerURIs);
 	}
     }
