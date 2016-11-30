@@ -2,4 +2,51 @@ Our project is still on the theorical step and block at the start of the program
 
 Each section will describe what we could use, and we will try to explain it here.
 
-# Initialisatio
+## 1. Creation of the unique ID
+We could change the peer's id in uid but when we do this, we don't use any particular information of the peer for this uid. An evolution should be to transform this function for using an infomation which is unique at the peer for create an uid corresponding with the peer. However, we don't have access to this variable for create a modification on it. The base need to be changed in order to create a variable which can be modified since jxtaNode.java instead of only recover his id.
+
+### In jxtaNode.java
+    private String PeerId;
+   
+    public void setPeerId()
+    {
+          PeerId= this.defaultPeerGroup.getPeerID().toURI().toString();
+    }
+    public void setPeerId(String newId)
+    {
+          PeerId= newId;
+    }
+    public String getPeerId() {
+		return = PeerId;
+	}
+
+
+### In jxtaPeer.java
+
+    public void setUri(String newId) {
+		node.setPeerId(String newId);
+	}
+
+     public void setUri() {
+		node.setPeerId();
+	}
+
+    public String getUri() {
+		return node.getPeerId();
+	}
+
+
+
+## 2. Send of the peer's unique ID
+Create a ResilientAdvertisement with a string for the uid. This advertisement can be send at the init and start after the programmation of the uid.
+public void initAndStart(Peer peer) {
+
+    public void publishAdvertisement(Advertisement adv) {
+		JxtaAdvertisement jxtaAdv = new JxtaAdvertisement((Advertisement) adv);
+		try {
+			pg.getDiscoveryService().publish(jxtaAdv.getJxtaAdvertisementBridge());
+			pg.getDiscoveryService().remotePublish(jxtaAdv.getJxtaAdvertisementBridge());
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+	}
