@@ -4,7 +4,8 @@ This wiki will be a step for the programmation of the Resilent Module for projec
 
 # Goal
 
-This project's aim is to implement a Resilient Service, which can create a backup of the peer's file on other peer and to upload them.
+Say I am a regular user of SXP and I publish several offers and demands. But then I shut down my computer. Is everything gone invisible to the rest of the network? Worse, say that I loose my computer. Is everything lost forever?
+This project's aim is to implement a Resilient Service, which can create a backup of the user's files on other peers of SXP network.
 
 
 # Authors :
