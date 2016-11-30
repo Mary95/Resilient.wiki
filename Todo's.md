@@ -84,29 +84,45 @@ Create a ResilientAdvertisement with a string for the uid. This advertisement ca
         }
     }
 
-## 3. RequestResilientMessage
-    public class RequestItemMessage extends MessagesImpl{
-        @MessageElement("source")
-        private String sourceUri;
-	
-        @MessageElement("title")
+## 3. Id sender
+For the peer used :
+###
+
+
+For other peers :
+###
+
+
+
+
+## 4.File's
+For save the files of the peer used :
+###
+
+
+For get back the files of the peer used from other peers : 
+###In ItemResilientAdvertisement.java 
+    @ServiceName(name = "items")
+    public class ItemAdvertisement extends AbstractAdvertisement implements ItemAdvertisementInterface{
+
+        @AdvertisementAttribute(indexed = true)
         private String title;
-	@MessageElement("type")
-        private String type = "request";
 	
-        public void setTitle(String title) {
-            this.title = title;
+        @Override
+        public String getName() {
+            return "item";
+        }
+
+        @Override
+        public String getAdvertisementType() {
+            return null;
         }
 	
         public String getTitle() {
             return title;
         }
 
-        public void setSource(String source) {
-            this.sourceUri = source;
-        }
-
-        public String getSource() {
-            return sourceUri;
+        public void setTitle(String title) {
+            this.title = title;
         }
     }
