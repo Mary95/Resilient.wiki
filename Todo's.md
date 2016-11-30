@@ -50,26 +50,26 @@ Create a ResilientAdvertisement with a string for the uid. This advertisement ca
     @ServiceName(name = "Resilient")
     public class ResilientAdvertisement extends AbstractAdvertisement implements ResilientAdvertisementInterface{
 
-	@AdvertisementAttribute(indexed = true)
-	private String uri;
+        @AdvertisementAttribute(indexed = true)
+        private String uri;
 	
-	@Override
-	public String getName() {
-		return "Resilient";
-	}
+        @Override
+        public String getName() {
+                return "Resilient";
+        }
 
-	@Override
-	public String getAdvertisementType() {
-		return null;
-	}
+        @Override
+        public String getAdvertisementType() {
+                return null;
+        }
 	
-	public String getUri() {
-		return uri;
-	}
+        public String getUri() {
+                return uri;
+        }
 	
-	public void setUri(String uri) {
-		this.uri= uri;
-	}
+        public void setUri(String uri) {
+                this.uri= uri;
+        }
     }
 
 ###In jxtaResilientService.java
