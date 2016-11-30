@@ -38,7 +38,7 @@ We could change the peer's id in uid but when we do this, we don't use any parti
     public classe jxtaResilientService extenteds jxtaService
     {
         public void initAndStart(Peer peer){
-            super.initAndStart(Peer);
+            super(Peer);
             peer.setUri(short_id(Peer.getUri());
         }
     }
@@ -76,7 +76,7 @@ Create a ResilientAdvertisement with a string for the uid. This advertisement ca
     public classe jxtaResilientService extenteds jxtaService
     {
         public void initAndStart(Peer peer){
-            super.initAndStart(Peer);
+            super(Peer);
             peer.setUri(short_id(Peer.getUri());
             ResilientAdvertisement Resilient_id= new ResilientAdvertisement;
             Resilient_id.setUri(peer.getUri());
@@ -95,22 +95,28 @@ For other peers :
 
 
 
-## 4.File's
-For save the files of the peer used :
+## 4.Item's transition
+For save the items of the peer used :
 ###
 
 
-For get back the files of the peer used from other peers : 
+For get back the items of the peer used from other peers : 
+ - The creation of an advertisement for each item who was create with the id of the peer like attribute 
+ - Use of the findAllByAttribute for searching all the itemResilientAdvertisement with the id of our peer like attribute
+
 ###In ItemResilientAdvertisement.java 
-    @ServiceName(name = "items")
+    @ServiceName(name = "itemsResilient")
     public class ItemAdvertisement extends AbstractAdvertisement implements ItemAdvertisementInterface{
 
         @AdvertisementAttribute(indexed = true)
         private String title;
 	
+        @AdvertisementAttribute(indexed = true)
+        private String id;
+
         @Override
         public String getName() {
-            return "item";
+            return "itemResilient";
         }
 
         @Override
@@ -125,4 +131,47 @@ For get back the files of the peer used from other peers :
         public void setTitle(String title) {
             this.title = title;
         }
+    }
+
+###In jxtaResilientSenderService.java
+    public class JxtaItemsSenderService extends JxtaService implements ItemRequestService{
+	public static final String NAME = "itemsSender";
+	
+	public JxtaItemsSenderService() {
+		this.name = NAME;
+	}
+	
+	private Messages getResponseMessage(Messages msg) {
+		MessagesGeneric m = new MessagesGeneric();
+		
+		m.addField("type", "response");
+		m.setWho(msg.getWho());
+		ItemSyncManagerImpl im = new ItemSyncManagerImpl();
+		Collection<Item> items = im.findAllByAttribute("title", msg.getMessage("title"));
+		JsonTools<Collection<Item>> json = new JsonTools<>(new TypeReference<Collection<Item>>(){});
+		m.addField("items", json.toJson(items));
+		
+		return m;
+	}
+	
+	@Override
+	public void sendRequest(String title, String who, String ...peerURIs) {
+		RequestItemMessage m = new RequestItemMessage();
+		m.setTitle(title);
+		m.setWho(who);
+		m.setSource(this.peerUri);
+		this.sendMessages(m, peerURIs);
+	}
+	
+	@Override
+	public void pipeMsgEvent(PipeMsgEvent event) {
+		Messages message = toMessages(event.getMessage());
+		if(message.getMessage("type").equals("response")) {
+			super.pipeMsgEvent(event);
+			return;
+		}
+		
+		this.sendMessages(getResponseMessage(message), message.getMessage("source"));
+		
+	}
     }
