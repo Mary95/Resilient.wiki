@@ -84,18 +84,7 @@ Create a ResilientAdvertisement with a string for the uid. This advertisement ca
         }
     }
 
-## 3. Id sender
-For the peer used :
-###
-
-
-For other peers :
-###
-
-
-
-
-## 4.Item's transition
+## 3.Item's transition
 For save the items of the peer used :
 ###
 
