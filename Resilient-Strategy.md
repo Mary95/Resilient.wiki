@@ -1,7 +1,9 @@
 We'll discuss here about the strategy we imagined to implement Resilient Service. Note that our approach is only theoretical and that the pseudo-code written here has to be adapted to the project's structure.
 
 ## Item's Save
-Say I am a regular user of SXP. To make sure my items are safe, I need to replicate them on other connected peers when they're modified or when they're created. To be able to trace them back, they have to bring an information which identify them as my property. That's why, we will attach our PeerID.
+Say I am a regular user of SXP. To make sure my items are safe, I need to replicate them on other connected peers when they're modified or when they're created. To be able to trace them back, they have to bring an information which identify them as my property. That's why, we will attach our PeerID. Note that each item will be replicated on 5 random peers. The peers can be different from an item to another :  
+    method save_item(){
+    
 
   
 
