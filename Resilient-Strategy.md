@@ -2,8 +2,13 @@ We'll discuss here about the strategy we imagined to implement Resilient Service
 
 ## Item's Save
 Say I am a regular user of SXP. To make sure my items are safe, I need to replicate them on other connected peers when they're modified or when they're created. To be able to trace them back, they have to bring an information which identify them as my property. That's why, we will attach our PeerID. Note that each item will be replicated on 5 random peers. The peers can be different from an item to another :  
-    method save_item(){
-    
+  
+    method save_item(Item i, int peerID){ //called for each item
+        PeerList peers = find_random_peers("connected"); //select 5 random peers  who published "connected" Advertisement.
+        for(each peer in PeerList){
+            send_item(i, peerID);//send item marked with PeerID in a Resilient Item Service.
+        }
+    }
 
   
 
