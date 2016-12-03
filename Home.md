@@ -3,9 +3,9 @@
 This wiki will be a step for the programmation of the Resilent Module for project SXP of pja35.
 
 # Goal
-
-Say I am a regular user of SXP and I publish several offers and demands. But then I shut down my computer. Is everything gone invisible to the rest of the network? Worse, say that I loose my computer.  
-This project's aim is to implement a Resilient Service, which can create a backup of the user's files on other peers of SXP network.  
+This is an extract of the subject of our project :
+"Say I am a regular user of SXP and I publish several offers and demands. But then I shut down my computer. Is everything gone invisible to the rest of the network? Worse, say that I loose my computer. Why not replicate them, crypted, on another peers?  
+To start, you will make sure that each created entity is replicated on 5 peers, which will keep it. Then, think about what happens when editing and suppressing."  
   
 # What is resilience?  
 Let's start from a simple definition from Wikipedia page :  
