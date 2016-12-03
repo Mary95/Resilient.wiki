@@ -13,6 +13,5 @@ If I lost my datas, when I connect to the network, we have two solutions :
 
 Retrieving items requires to notice which published items'advertisements are resilient type and marked with my ID. Then I can request those items comparing their modification date and backup the most recent ones.  
   
-## Strategy Weaknesses  
-With this strategy, if peers are not connected to back up items, they're lost for an unknown amount of time.  
-That's why we chose to replicate each item on different peers, to reduce the weaknesses of this technique.
+## From theory to practice  
+As we decided lately to focus on theory because of practice issues, we built our reflection on the base that we were given : the 5 peers strategy. However, considering our approach is almost only theoretical and several complex interactions between all the modules, it might not work in practice. From that point, it could be interesting to research about wide-spread and recognized resilience strategy.
