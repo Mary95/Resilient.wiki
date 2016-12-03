@@ -1,7 +1,10 @@
-We'll discuss about the strategy we imagined to implement Resilient Service.
+We'll discuss here about the strategy we imagined to implement Resilient Service. Note that our approach is only theoretical and that the pseudo-code written here has to be adapted to the project's structure.
 
 ## Item's Save
-Say I am a regular user of SXP. Whenever I connect to SXP, all my items will be replicated (those which are created too !). To be able to trace those items, they must be marked with the peer sender ID. Each item will be replicated on 5 another connected  random peers. For example, two items can be replicated on totally different peers.  
+Say I am a regular user of SXP. To make sure my items are safe, I need to replicate them on other connected peers when they're modified or when they're created. 
+
+
+Whenever I connect to SXP, all my items will be replicated (those which are created too !). To be able to trace those items, they must be marked with the peer sender ID. Each item will be replicated on 5 another connected  random peers. For example, two items can be replicated on totally different peers.  
 At the moment, each item is visible on the network thanks to an advertisement. I have to create another advertisement per item dedicated to Resilient, to signal that this copy is retrievable for a backup. However, we don't know if the advertisement is sender dependent : have I to create it when I send my items or is it the receiver who have to do it?  
   
 
