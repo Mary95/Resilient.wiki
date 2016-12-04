@@ -4,5 +4,5 @@ We considered several strategies to mitigate the risk of having all 5 peers off 
 Now, not all are compatible with the pre-existant program.
 
     1. On every connection of a peer to the network, check the last connection time of all peers where the items are replicated. If one of them (or more) didn't connect lately, we choose a new peer.  
-        * 
+        * This strategy requires keeping a list of the peers where items are replicated. It could be complicated to set up. 
     2.
