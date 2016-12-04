@@ -62,7 +62,7 @@ What if a backup item that we host has already been suppressed? To simplify many
 When we send backup files to other peers, a timer start on the sender side. Every time the standard amount of time for a backup file runs out, we save a refreshed copy on other peers with the standard save_item method. On our backup files host's side, when the validity period is reached, the backup file is deleted and the advertisement destroyed. Due to the fact that we use standard procedure to replicate items regularly, it increases the spreading of our backups on the network.  
 The time of the validity period attached to a backup file should elapse when the sender and the host are both connected at the same time. If the host is not connected, we can't interact with the backup file. If the sender isn't connected, it makes no sense to erase the file since no changes have been made on the sender's side. 
   
-When we suppress an item, for this given item :  
+When we suppress a given item :  
     - If some host peers of our backups are connected, we can send a suppress request marked with the item ID. On the hosts'side, when this event is detected, the backup file is erased and the advertisement is destroyed.  
     - If they're not connected, next time they reconnect at the same time as the sender, remaining validity period will continue to elapse. It will remain available for backup for the rest of the validity period then erased if no backup is requested.  
 
