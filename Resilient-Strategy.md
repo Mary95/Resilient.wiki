@@ -70,6 +70,8 @@ There are still some problems with this technique. For example, I have suppresse
 
 ##Item modifying problem  
 When I need to modify an item, the timer of backup sending has to be reset. Then we use the standard procedure to suppress an item and afterwards the one to save an item on the 5 peers which are now hosting an old version of my item (we have to find their ID first ! Like in suppressing mechanic).  
+  
+As it shares the same pattern as the suppressing mechanic it also shares the same weaknesses. For example, if I modified an item yesterday and one of my backup host hasn't reconnected for 3 weeks, if I ask for a backup, I can retrieve a deprecated version if it's the only one available.
 
 ## From theory to practice  
 As we decided lately to focus on theory because of practice issues, we built our reflection on the base that we were given : the 5 peers strategy. However, considering our approach is almost only theoretical and several complex interactions between all the modules, it might not work in practice. From that point, it could be interesting to research about wide-spread and recognized resilience strategy.
