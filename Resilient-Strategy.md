@@ -8,7 +8,11 @@ Say I am a regular user of SXP. To make sure my items are safe, I need to replic
         for(each peer in PeerList){
             send_item(i, peerID);//send item marked with PeerID in a Resilient Item Service.
         }
-    }  
+    }   
+  
+What if I already have items saved on other peers and I
+//Ces items sont périmés. --> intérêts date péremption
+
 
 ## Item's Back up
 If I lost my datas, when I connect to the network, we have two solutions :  
@@ -45,10 +49,16 @@ Then we have to check if items are up to date or not :
             add_item(item);
         }
     }  
-//persist, dès qu'on reçoit item, publier sur resilient
-// supprime un item
 
-Retrieving items requires to notice which published items'advertisements are resilient type and marked with my ID. Then I can request those items comparing their modification date and backup the most recent ones.  
+If we want to make a saved item available for a backup, we have to show it on the network. When an item a received by a peer host, a persistence method could publish an advertisement on the network :  
+  
+Then we have to check if items are up to date or not :  
+  
+    method persist(){ //called for each item received event
+         if(a new item is received){ //When a listener detect such an event
+             publish(new Advertisement("item available", item.peerID)); //Item available for back up is published with original owner peer ID. 
+         }
+    }   
   
 ## From theory to practice  
 As we decided lately to focus on theory because of practice issues, we built our reflection on the base that we were given : the 5 peers strategy. However, considering our approach is almost only theoretical and several complex interactions between all the modules, it might not work in practice. From that point, it could be interesting to research about wide-spread and recognized resilience strategy.
