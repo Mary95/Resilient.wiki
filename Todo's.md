@@ -5,7 +5,7 @@ Note = All code snippets below is only EXAMPLES to indicate project's places whe
 ## 1. Creation of the unique ID
 When a user is created, we associate with it an user ID in User.java. This ID is passed to PeerFactory as the peer ID. Since we can't modify the ID of the user in database, we can only modify the peer's ID. As the peer ID is linked with the user's ID and therefore the one in database, we think that we must encode the peer ID into a shortened one that we can decode after.
 
-We have thougth that a modification in the main program is needed. At least for create a variable that we can modify the peer id without doing a great modification of the program.
+We have thougth that a modification in the main program was needed. At least for create a variable that we can modify the peer id without doing a great modification of the program.
 
 ### In jxtaNode.java (Recommended modifications)
     private String PeerId;
