@@ -3,6 +3,6 @@ Our strategy has a big weakness : If all peers where one item is replicated are 
 We considered several strategies to mitigate the risk of having all 5 peers off network at the same time.
 Now, not all are compatible with the pre-existant program.
 
- 1. On every connection of a peer to the network, check the last connection time of all peers where the items are replicated. If one of them (or more) didn't connect lately, we choose a new peer.  
-
- 1.
+    1. On every connection of a peer to the network, check the last connection time of all peers where the items are replicated. If one of them (or more) didn't connect lately, we choose a new peer.  
+        * 
+    2.
