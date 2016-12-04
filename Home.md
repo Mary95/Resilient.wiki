@@ -9,13 +9,13 @@ To start, you will make sure that each created entity is replicated on 5 peers, 
   
 # What is resilience?  
 Let's start from a simple definition from Wikipedia page :  
-" In computer networking: resilience is the ability to provide and maintain an acceptable level of service in the face of faults and challenges to normal operation.” Threats and challenges for services can range from simple misconfiguration over large scale natural disasters to targeted attacks. As such, network resilience touches a very wide range of topics. In order to increase the resilience of a given communication network, the probable challenges and risks have to be identified and appropriate resilience metrics have to be defined for the service to be protected."  
+" In computer networking: resilience is the ability to provide and maintain an acceptable level of service in the face of faults and challenges to normal operation. Threats and challenges for services can range from simple misconfiguration over large scale natural disasters to targeted attacks. As such, network resilience touches a very wide range of topics. In order to increase the resilience of a given communication network, the probable challenges and risks have to be identified and appropriate resilience metrics have to be defined for the service to be protected."  
   
 
 # Project architecture
 
-All files that we created linked to resilient module at the moment are in network module :   src/main/java/network/impl  
-However, it doesn't mean that a seperated resilient module can't be created if needed.  
+All files that we created linked to the resilient module at the moment are in the network module :   src/main/java/network/impl  
+However, it doesn't mean that a separate resilient module can't be created if needed.  
 
 
 # Authors :
