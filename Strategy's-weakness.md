@@ -1,4 +1,4 @@
-Our strategy has a big weakness : If all peers, where the items are replicated, are disconnected, we can't back up items.  
+Our strategy has a big weakness : If all peers where one item is replicated are disconnected, we can't back up that item.  
   This is why, in the resilience protocol that we suggest, every peer's items are replicated one by one on 5 differents peers randomly chosen.
   
 We have reflect about strategy to reduct danger  
