@@ -9,10 +9,6 @@ Say I am a regular user of SXP. To make sure my items are safe, I need to replic
             send_item(i, peerID);//send item marked with PeerID in a Resilient Item Service.
         }
     }   
-  
-What if I already have items saved on other peers and I
-//Ces items sont périmés. --> intérêts date péremption
-
 
 ## Item's Back up
 If I lost my datas, when I connect to the network, we have two solutions :  
@@ -60,7 +56,15 @@ Then we have to check if items are up to date or not :
          }
     }   
 Note that when an host peer disconnect, all backup advertisements has to be destroyed. Therefore, when reconnecting, host peers has to publish all backup items advertisement again.  
-But what if a backup item that we host has already been suppressed? To simplify many interactions about suppressing or modifying mechanics, it could be good to implement some 
+
+##Item suppressing problem  
+What if a backup item that we host has already been suppressed? To simplify many interactions about suppressing or modifying mechanics, it could be good to implement a kind of a validity period attached with a backup file.  
+When we send backup files to other peers, a timer start on the sender side. Every time the standard amount of time for a backup file runs out, we save a refreshed copy on other peers with the standard save_item method. On our backup files host's side, when the validity period is reached, the backup file is deleted and the advertisement destroyed. Due to the fact that we use standard procedure to replicate items regularly, it increases the spreading of our backups on the network.  
+The time of the validity period attached to a backup file should elapse when the sender and the host are both connected at the same time. If the host is not connected, we can't interact with the backup file. If the sender isn't connected, it makes no sense to erase the file since no changes have been made on the sender's side. 
+  
+When we suppress an item, for this given item :  
+    - If some host peers of our backups are connected, we can send a suppress request marked with the item ID. On the hosts'side, when this event is detected, the backup file is erased and the advertisement is destroyed.
+    - 
 
 ## From theory to practice  
 As we decided lately to focus on theory because of practice issues, we built our reflection on the base that we were given : the 5 peers strategy. However, considering our approach is almost only theoretical and several complex interactions between all the modules, it might not work in practice. From that point, it could be interesting to research about wide-spread and recognized resilience strategy.
