@@ -6,5 +6,5 @@ Now, not all are compatible with the pre-existant program.
 1. On every connection of a peer to the network, check the last connection time of all peers where the items are replicated. If one of them (or more) didn't connect lately, we choose a new peer.  
         * This strategy requires keeping a list of the peers where items are replicated. It could be complicated to set up.   
 1. Instead of choosing the peers randomly, one could choose them based on certain conditions such as the number of connections in a certain period of time   
-        * Avoids placing items on rarely active accounts 
+        * Avoids placing items on rarely active accounts   
         * It is necessary to pay close attention to the selection criteria otherwise there is a high risk of selecting each time the same pieers
