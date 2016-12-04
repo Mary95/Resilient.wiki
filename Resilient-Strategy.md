@@ -63,13 +63,13 @@ When we send backup files to other peers, a timer start on the sender side. Ever
 The time of the validity period attached to a backup file should elapse when the sender and the host are both connected at the same time. If the host is not connected, we can't interact with the backup file. If the sender isn't connected, it makes no sense to erase the file since no changes have been made on the sender's side. 
   
 When we suppress a given item :  
-    - If some host peers of our backups are connected, we can send a suppress request marked with the item ID. On the hosts'side, when this event is detected, the backup file is erased and the advertisement is destroyed.  
+    - If some host peers of our backups are connected, we can send a suppress request marked with the item ID. We would send this request to the right hosts because we could use the ID of the backup Advertisement publisher. On the hosts'side, when this event is detected, the backup file is erased and the advertisement is destroyed.  
     - If they're not connected, next time they reconnect at the same time as the sender, remaining validity period will continue to elapse. It will remain available for backup for the rest of the validity period then erased if no backup is requested.  
 
 There are still some problems with this technique. For example, I have suppressed an item today and one of my backup host hasn't connected for a long time. When he will reconnect, he will publish an advertisement of my suppressed item : his backup file is deprecated. We thought about different options but we haven't found a viable option that doesn't modify the already existing structure of SXP.  
 
 ##Item modifying problem  
-
+When I need to modify an item, the timer of backup sending has to be reset. Then we use the standard procedure to suppress an item and afterwards the one to save an item on the 5 peers which are now hosting an old version of my item (we have to find their ID first ! Like in suppressing mechanic).  
 
 ## From theory to practice  
 As we decided lately to focus on theory because of practice issues, we built our reflection on the base that we were given : the 5 peers strategy. However, considering our approach is almost only theoretical and several complex interactions between all the modules, it might not work in practice. From that point, it could be interesting to research about wide-spread and recognized resilience strategy.
