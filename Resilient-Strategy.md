@@ -64,7 +64,12 @@ The time of the validity period attached to a backup file should elapse when the
   
 When we suppress an item, for this given item :  
     - If some host peers of our backups are connected, we can send a suppress request marked with the item ID. On the hosts'side, when this event is detected, the backup file is erased and the advertisement is destroyed.
-    - 
+    - If they're not connected, next time they reconnect at the same time as the sender, remaining validity period will continue to elapse. It will remain available for backup for the rest of the validity period then erased if no backup is requested.  
+
+There are still some problems with this technique. For example, I have suppressed an item today and one of my backup host hasn't connected for a long time. When he will reconnect, he will publish an advertisement of my suppressed item : his backup file is deprecated. We thought about different options but we haven't found a viable option that doesn't modify the already existing structure of SXP.  
+
+##Item modifying problem  
+
 
 ## From theory to practice  
 As we decided lately to focus on theory because of practice issues, we built our reflection on the base that we were given : the 5 peers strategy. However, considering our approach is almost only theoretical and several complex interactions between all the modules, it might not work in practice. From that point, it could be interesting to research about wide-spread and recognized resilience strategy.
