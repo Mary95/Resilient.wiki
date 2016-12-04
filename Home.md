@@ -4,7 +4,7 @@ This wiki will be a step for the programmation of the Resilent Module for projec
 
 # Goal
 This is an extract of the subject of our project :
-"Say I am a regular user of SXP and I publish several offers and demands. But then I shut down my computer. Is everything gone invisible to the rest of the network? Worse, say that I lose my computer. Why not replicate them, crypted, on other peers?  
+"Say I am a regular user of SXP and I publish several offers and demands. But then I shut down my computer. Is everything gone invisible to the rest of the network? Worse, say that I loose my computer. Why not replicate them, crypted, on another peers?  
 To start, you will make sure that each created entity is replicated on 5 peers, which will keep it. Then, think about what happens when editing and suppressing."  
   
 # What is resilience?  
