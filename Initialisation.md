@@ -10,6 +10,6 @@ When it's done, we must store all peers that are connected (we know it through t
 ## On other Peer side  
 A service for crypted item sending for Resilient module has to be created.  
   
-Through this service we can send items that we want to be replicated. In return, we will get back our items through this service then decrypt them.
+Through this service we can send the items that we want to be replicated. In return, we will get back our items through this service then decrypt them.
 
 Crypted items that other peers receives has to be stored somewhere in our Resilient module. Every time those host peers connects, all items backup advertisements have to be published again.
