@@ -63,7 +63,7 @@ When we send backup files to other peers, a timer start on the sender side. Ever
 The time of the validity period attached to a backup file should elapse when the sender and the host are both connected at the same time. If the host is not connected, we can't interact with the backup file. If the sender isn't connected, it makes no sense to erase the file since no changes have been made on the sender's side. 
   
 When we suppress an item, for this given item :  
-    - If some host peers of our backups are connected, we can send a suppress request marked with the item ID. On the hosts'side, when this event is detected, the backup file is erased and the advertisement is destroyed.
+    - If some host peers of our backups are connected, we can send a suppress request marked with the item ID. On the hosts'side, when this event is detected, the backup file is erased and the advertisement is destroyed.  
     - If they're not connected, next time they reconnect at the same time as the sender, remaining validity period will continue to elapse. It will remain available for backup for the rest of the validity period then erased if no backup is requested.  
 
 There are still some problems with this technique. For example, I have suppressed an item today and one of my backup host hasn't connected for a long time. When he will reconnect, he will publish an advertisement of my suppressed item : his backup file is deprecated. We thought about different options but we haven't found a viable option that doesn't modify the already existing structure of SXP.  
