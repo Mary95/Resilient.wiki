@@ -17,8 +17,8 @@ What if I already have items saved on other peers and I
 ## Item's Back up
 If I lost my datas, when I connect to the network, we have two solutions :  
    
-- I can hit a 'BackUp' button, and Resilient Service would scan network et retrieve all items marked with our user unique ID. But we need to modify the GUI to adapt this system.
-- Each time I connect, Resilient Service would be activated automatically. It would scan the network all the time to retrieve items which are not present locally. But it's resources-consuming and requires particular listeners to do so.  
+- We can hit a 'BackUp' button, and Resilient Service would scan network et retrieve all items marked with our user unique ID. But we need to modify the GUI to adapt this system.
+- Every time we connect, Resilient Service would be activated automatically. It would scan the network all the time to retrieve items which are not present locally. But it's resources-consuming and requires particular listeners to do so.  
   
 When backup sequence is activated :  
   
@@ -59,6 +59,8 @@ Then we have to check if items are up to date or not :
              publish(new Advertisement("item available", item.peerID)); //Item available for back up is published with original owner peer ID. 
          }
     }   
-  
+Note that when an host peer disconnect, all backup advertisements has to be destroyed. Therefore, when reconnecting, host peers has to publish all backup items advertisement again.  
+But what if a backup item that we host has already been suppressed? To simplify many interactions about suppressing or modifying mechanics, it could be good to implement some 
+
 ## From theory to practice  
 As we decided lately to focus on theory because of practice issues, we built our reflection on the base that we were given : the 5 peers strategy. However, considering our approach is almost only theoretical and several complex interactions between all the modules, it might not work in practice. From that point, it could be interesting to research about wide-spread and recognized resilience strategy.
